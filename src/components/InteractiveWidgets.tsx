@@ -351,6 +351,131 @@ function OopInspectorWidget() {
   );
 }
 
+function InterviewSimulatorWidget() {
+  const scenarios = [
+    {
+      id: 'parens',
+      title: 'Validar paréntesis "({[]})"',
+      question: 'Tienes que comprobar si una expresión tiene sus aperturas y cierres anidados en orden exacto.',
+      options: [
+        'Pila (LIFO) + diccionario de pares → O(n)',
+        'Ordenar la cadena y comparar mitades → O(n log n)',
+        'Reemplazar "()", "[]", "{}" en un bucle → O(n²)',
+      ],
+      correct: 0,
+      why: 'La pila refleja naturalmente el último símbolo abierto que debe cerrarse primero, con una única pasada O(n).',
+    },
+    {
+      id: 'substr',
+      title: 'Subcadena más larga sin repetidos',
+      question: 'Dado un texto de hasta 100,000 caracteres, devuelve la longitud máxima sin letras repetidas.',
+      options: [
+        'Probar todos los pares (i, j) con un set nuevo → O(n²)',
+        'Ventana deslizante + dict de última posición → O(n)',
+        'Dividir el texto por la mitad recursivamente → O(n log n)',
+      ],
+      correct: 1,
+      why: 'Con un diccionario de últimos índices mueves el borde izquierdo en O(1) sin retroceder nunca.',
+    },
+    {
+      id: 'intervals',
+      title: 'Fusionar intervalos desordenados',
+      question: 'Recibes rangos de horarios [inicio, fin] sin orden y debes unir los que se traslapan.',
+      options: [
+        'Comparar cada intervalo contra todos los demás → O(n²)',
+        'Ordenar por inicio y fusionar en una pasada → O(n log n)',
+        'Guardar todos los números en un set gigante → O(rango)',
+      ],
+      correct: 1,
+      why: 'Ordenar por inicio garantiza que cualquier traslape ocurra con el último intervalo añadido al resultado.',
+    },
+    {
+      id: 'product',
+      title: 'Producto excepto sí mismo (sin dividir)',
+      question: 'Devuelve el producto de todos los demás elementos para cada índice, sin usar / ni //.',
+      options: [
+        'Multiplicar todo y dividir por nums[i] → viola la regla y falla con 0',
+        'Por cada i, multiplicar con otro bucle → O(n²)',
+        'Dos pasadas con prefijos (izq→der) y sufijos (der→izq) → O(n)',
+      ],
+      correct: 2,
+      why: 'Prefijos y sufijos descomponen el producto en dos recorridos lineales y manejan ceros sin divisiones.',
+    },
+  ];
+
+  const checklistItems = [
+    'Pregunté por casos borde (vacío, ceros, negativos, duplicados)',
+    'Expliqué primero la fuerza bruta y su complejidad Big-O',
+    'Justifiqué la estructura/patrón óptimo elegido',
+    'Evité mutar la entrada sin necesidad',
+    'Hice prueba de escritorio antes de entregar',
+  ];
+
+  const [scIdx, setScIdx] = useState(0);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [checked, setChecked] = useState<Record<number, boolean>>({});
+  const sc = scenarios[scIdx];
+
+  return (
+    <div className="widget-card">
+      <div className="widget-header">
+        <span className="widget-title"><Sparkles size={15} /> Simulador de entrevista técnica</span>
+        <select
+          value={scIdx}
+          onChange={(e) => { setScIdx(Number(e.target.value)); setChosen(null); }}
+          aria-label="Escenario de entrevista"
+          style={{ padding: '4px 8px', borderRadius: 6, background: 'var(--surface)', border: '1px solid var(--border-strong)' }}
+        >
+          {scenarios.map((s, i) => (
+            <option key={s.id} value={i}>{i + 1}. {s.title}</option>
+          ))}
+        </select>
+      </div>
+      <div className="widget-body">
+        <p style={{ fontSize: 13.5 }}><strong>Entrevistador:</strong> {sc.question}</p>
+        <div className="quiz-options">
+          {sc.options.map((opt, idx) => {
+            let cls = 'quiz-option';
+            if (chosen !== null) {
+              if (idx === sc.correct) cls += ' correct';
+              else if (idx === chosen) cls += ' wrong';
+            }
+            return (
+              <button key={opt} type="button" className={cls} onClick={() => setChosen(idx)}>
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+        {chosen !== null && (
+          <div className="quiz-explanation">
+            <strong>{chosen === sc.correct ? '¡Buena respuesta! ' : 'En entrevista conviene ajustar: '}</strong>
+            {sc.why}
+          </div>
+        )}
+
+        <div style={{ marginTop: 6, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            Checklist de entrevista ({Object.values(checked).filter(Boolean).length}/{checklistItems.length})
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {checklistItems.map((item, idx) => (
+              <label key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, cursor: 'pointer', color: checked[idx] ? 'var(--optimal)' : 'var(--text-muted)' }}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(checked[idx])}
+                  onChange={(e) => setChecked((prev) => ({ ...prev, [idx]: e.target.checked }))}
+                />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function InteractiveWidget({ id }: { id: InteractiveWidgetId }) {
   switch (id) {
     case 'memory-map': return <MemoryMapWidget />;
@@ -361,5 +486,6 @@ export function InteractiveWidget({ id }: { id: InteractiveWidgetId }) {
     case 'big-o-chart': return <BigOChartWidget />;
     case 'binary-search': return <BinarySearchWidget />;
     case 'oop-inspector': return <OopInspectorWidget />;
+    case 'interview-checklist': return <InterviewSimulatorWidget />;
   }
 }

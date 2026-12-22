@@ -823,6 +823,17 @@ def evaluate_exercise(code, spec_json):
                     'message': 'Un dict te da inserción, búsqueda y borrado en tiempo promedio O(1).',
                     'penalty': 25,
                 })
+            elif chk == 'no_division_operator':
+                tree_tmp = ast.parse(code)
+                has_div = any(isinstance(n_tmp, (ast.Div, ast.FloorDiv)) for n_tmp in ast.walk(tree_tmp))
+                if has_div:
+                    score -= 30
+                    findings.append({
+                        'severity': 'error',
+                        'title': 'Se usó división (/ o //) en un problema que la prohíbe',
+                        'message': 'En esta pregunta de entrevista no puedes dividir (además falla con ceros). Resuélvelo con productos prefijo de izquierda a derecha y sufijo de derecha a izquierda en O(n).',
+                        'penalty': 30,
+                    })
 
         # Add warning penalty for syntax-level warnings
         if len(syntax_res['diagnostics']) > 0:

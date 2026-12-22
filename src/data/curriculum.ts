@@ -7,6 +7,7 @@ import { module5 } from './modules/module5';
 import { module6 } from './modules/module6';
 import { module7 } from './modules/module7';
 import { module8 } from './modules/module8';
+import { module9 } from './modules/module9';
 
 export const MODULES: ModuleData[] = [
   module1,
@@ -17,6 +18,7 @@ export const MODULES: ModuleData[] = [
   module6,
   module7,
   module8,
+  module9,
 ];
 
 export const ALL_EXERCISES: Exercise[] = MODULES.flatMap((m) => m.exercises);

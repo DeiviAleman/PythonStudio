@@ -83,7 +83,7 @@ export function DashboardPage({ progress, summary }: DashboardPageProps) {
 
         <section>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, gap: 12, flexWrap: 'wrap' }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700 }}>Plan de estudios (8 módulos · {summary.totalExercises} ejercicios)</h2>
+            <h2 style={{ fontSize: 20, fontWeight: 700 }}>Plan de estudios ({MODULES.length} módulos · {summary.totalExercises} ejercicios)</h2>
             <span className="badge badge-warn">
               <Lock size={11} /> Progresión estricta · Completa cada nivel para avanzar
             </span>

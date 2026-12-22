@@ -135,7 +135,8 @@ export type CustomAstCheck =
   | 'no_min_builtin_in_class'
   | 'no_sorted_or_sort'
   | 'require_dict_storage'
-  | 'require_two_pointers_or_hash';
+  | 'require_two_pointers_or_hash'
+  | 'no_division_operator';
 
 export interface OptimalityConfig {
   targetTimeComplexity: ComplexityClass;
@@ -203,7 +204,8 @@ export type InteractiveWidgetId =
   | 'ds-costs'
   | 'big-o-chart'
   | 'binary-search'
-  | 'oop-inspector';
+  | 'oop-inspector'
+  | 'interview-checklist';
 
 export interface QuizQuestion {
   id: string;
